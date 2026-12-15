@@ -1,0 +1,172 @@
+/* ============ SMART DUKAAN - BLACK + YELLOW THEME ============ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #000000;
+    color: #FFD700;
+    min-height: 100vh;
+    padding: 20px 15px;
+}
+
+a {
+    color: #FFD700;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3, h4 {
+    color: #FFD700;
+    margin-bottom: 12px;
+}
+
+p, label, li, span {
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+small, .helptext, .errorlist {
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+/* ===== Navbar / Header ===== */
+.navbar {
+    background: #111111;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto 25px auto;
+}
+.navbar a {
+    font-weight: bold;
+    margin-left: 15px;
+}
+
+/* ===== Card - Signup / Login / Dashboard ===== */
+.card, .signup-card, .login-card, .dashboard-card {
+    background: #111111;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.08);
+}
+
+.dashboard-card {
+    max-width: 1000px;
+}
+
+.card h2, .signup-card h2, .login-card h2 {
+    text-align: center;
+    font-size: 26px;
+}
+.card p, .signup-card p, .login-card p {
+    text-align: center;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+/* ===== Forms ===== */
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #FFD700;
+}
+
+form input, form select, form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 15px;
+    background: #1e1e1e;
+    color: white;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+    border-color: #FFD700;
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
+}
+
+/* ===== Buttons ===== */
+button, .btn {
+    width: 100%;
+    padding: 12px;
+    background: #FFD700;
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+}
+button:hover, .btn:hover {
+    background: #ffcc00;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #FFD700;
+    border: 1px solid #FFD700;
+}
+
+/* ===== Dashboard Boxes ===== */
+.stats {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+.stat-box {
+    flex: 1;
+    min-width: 180px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+.stat-box h3 {
+    font-size: 28px;
+    color: #ffffff;
+}
+.stat-box p {
+    color: #FFD700;
+}
+
+/* ===== Table ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #111111;
+}
+table th {
+    background: #FFD700;
+    color: #000000;
+    padding: 12px;
+    text-align: left;
+}
+table td {
+    padding: 12px;
+    border-bottom: 1px solid #2a2a2a

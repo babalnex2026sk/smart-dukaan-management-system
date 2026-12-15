@@ -1,0 +1,18 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div style="min-height:100vh; display:flex; justify-content:center; padding:20px;">
+<div class="card" style="max-width:700px; width:100%; background: rgba(17,17,17,0.92); border:1px solid #333; border-radius:16px; padding:30px;">
+  <h2 style="text-align:center; color:#FFD700;">💸 Expense List</h2>
+  <p class="sub" style="text-align:center; color:#ccc;">Total Expenses This Month: ₹{{ total }}</p>
+  <a href="{% url 'expense_add' %}"><button style="width:100%; padding:12px; background:#FFD700; color:#000; border:none; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px;">+ New Expense</button></a>
+  <a href="{% url 'dashboard' %}"><button style="width:100%; padding:12px; background:#6B7280; color:#fff; border:none; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px;">Dashboard</button></a>
+  <hr style="margin:16px 0; border-color:#333;">
+  {% for e in expenses %}
+  <div style="display:flex; justify-content:space-between; padding:12px; background:#1A1A1A; border-radius:12px; margin-bottom:10px; color:#fff;">
+    <div><b>{{ e.title }}</b><br><small style="color:#ccc;">{{ e.get_category_display }} | {{ e.date }} | {{ e.note }}</small></div>
+    <div style="text-align:right;"><b style="color:#ff6b6b;">- ₹{{ e.amount }}</b><br><a href="{% url 'expense_delete' e.id %}" style="color:#ff6b6b; font-size:13px;">Delete</a></div>
+  </div>
+  {% empty %}<p style="text-align:center; color:#ccc;">No expenses this month.</p>{% endfor %}
+</div>
+</div>
+{% endblock %}

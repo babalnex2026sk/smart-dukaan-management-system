@@ -1,0 +1,20 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div class="auth-bg">
+  <div class="card">
+    <h2>🏷 Category</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Add Category</button>
+    </form>
+    <hr style="margin:18px 0; border-color:#333;">
+    {% for c in cats %}
+    <p style="color:#fff;">• {{ c.name }}</p>
+    {% empty %}
+    <p style="color:#ccc;">No categories yet.</p>
+    {% endfor %}
+    <div class="link"><a href="{% url 'product_list' %}">Back to Stock List</a></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div style="min-height:100vh; display:flex; justify-content:center; padding:20px;">
+<div class="card" style="max-width:750px; width:100%; background: rgba(17,17,17,0.92); border:1px solid #333; border-radius:16px; padding:30px;">
+  <h2 style="text-align:center; color:#FFD700;">🚚 New Purchase</h2>
+  <label style="color:#FFD700;">Select Supplier</label>
+  <select id="supplierSelect" style="width:100%; padding:12px; border-radius:12px; background:#1e1e1e; color:#fff; border:1px solid #333;">
+    <option value="">-- Select Supplier --</option>
+    {% for s in suppliers %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}
+  </select>
+  <label style="margin-top:14px; color:#FFD700; display:block;">Select Product</label>
+  <select id="productSelect" style="width:100%; padding:12px; border-radius:12px; background:#1e1e1e; color:#fff; border:1px solid #333;">
+    <option value="">-- Select Product --</option>
+    {% for p in products %}<option value="{{ p.id }}" data-price="{{ p.purchase_price }}" data-name="{{ p.name }}">{{ p.name }} - ₹{{ p.purchase_price }} (Stock: {{ p.stock_qty }})</option>{% endfor %}
+  </select>
+  <button onclick="addToCart()" style="margin-top:10px; width:100%; padding:12px; background:#FFD700; color:#000; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">+ Add to Cart</button>
+  <div id="cartList" style="margin-top:16px;"></div>
+  <label style="color:#FFD700;">How Much Paid? (₹)</label>
+  <input type="number" id="paid" value="0" style="width:100%; padding:11px; background:#1e1e1e; color:#fff; border:1px solid #333; border-radius:8px;">
+  <h3 style="text-align:center; margin-top:16px; color:#fff;">Total: ₹<span id="totalAmt">0</span> | Remaining: ₹<span id="baakiAmt">0</span></h3>
+  <button onclick="savePurchase()" style="background:#22C55E; width:100%; padding:12px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; color:#fff;">✅ Save Purchase</button>
+  <div class="link" style="text-align:center; margin-top:12px;"><a href="{% url 'purchase_list' %}" style="color:#FFD700;">View Old Purchases</a></div>
+</div>
+</div>
+<script>
+let cart=[];
+function addToCart(){
+  let sel=document.getElementById('productSelect');
+  if(!sel.value) return alert('Please select a product');
+  let opt=sel.options[sel.selectedIndex];
+  let ex=cart.find(x=>x.id==sel.value);
+  if(ex) ex.qty+=1; else cart.push({id:sel.value, name:opt.dataset.name, price:parseFloat(opt.dataset.price), qty:1});
+  renderCart();
+}
+function renderCart(){
+  let box=document.getElementById('cartList'); box.innerHTML='';
+  cart.forEach((it,i)=>{ box.innerHTML+=`<div style="display:flex; justify-content:space-between; background:#1A1A1A; color:#fff; padding:10px; border-radius:10px; margin-bottom:8px;"><b>${it.name} - ₹${it.price}</b><div><button onclick="chg(${i},-1)" style="width:32px; margin:0; padding:5px; background:#6B7280; color:#fff; border:none; border-radius:6px;">-</button> ${it.qty} <button onclick="chg(${i},1)" style="width:32px; margin:0; padding:5px; background:#FFD700; color:#000; border:none; border-radius:6px;">+</button> <button onclick="rem(${i})" style="width:40px; margin:0; padding:5px; background:#DC2626; color:#fff; border:none; border-radius:6px;">X</button></div></div>`; });
+  updateTotal();
+}
+function chg(i,d){ cart[i].qty+=d; if(cart[i].qty<=0) cart.splice(i,1); renderCart(); }
+function rem(i){ cart.splice(i,1); renderCart(); }
+function updateTotal(){
+  let t=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  let paid=parseFloat(document.getElementById('paid').value||0);
+  document.getElementById('totalAmt').innerText=t;
+  document.getElementById('baakiAmt').innerText=t-paid;
+}
+document.getElementById('paid').addEventListener('input', updateTotal);
+async function savePurchase(){
+  if(cart.length==0) return alert('Cart is empty');
+  let res=await fetch('/purchase/create/',{method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken':'{{ csrf_token }}'}, body:JSON.stringify({items:cart, paid_amount:document.getElementById('paid').value, supplier_id:document.getElementById('supplierSelect').value})});
+  let d=await res.json();
+  if(d.success) window.location.href='/purchases/';
+  else alert('Error!');
+}
+</script>
+{% endblock %}

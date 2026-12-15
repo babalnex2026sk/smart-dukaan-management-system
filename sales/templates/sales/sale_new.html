@@ -1,0 +1,93 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div class="card" style="max-width:750px;">
+  <h2>🧾 Naya Bill</h2>
+  <p class="sub">Samaan chuno, qty badhao, bill banao</p>
+
+  <label>Samaan Chuno</label>
+  <select id="productSelect" style="width:100%; padding:12px; border-radius:12px; border:1.5px solid #E5E7EB;">
+    <option value="">-- Samaan Chuno --</option>
+    {% for p in products %}
+    <option value="{{ p.id }}" data-price="{{ p.selling_price }}" data-name="{{ p.name }}" data-stock="{{ p.stock_qty }}">{{ p.name }} - ₹{{ p.selling_price }} (Stock: {{ p.stock_qty }})</option>
+    {% endfor %}
+  </select>
+  <button onclick="addToCart()" style="margin-top:10px;">+ Cart Me Jodo</button>
+
+  <div id="cartList" style="margin-top:18px;"></div>
+
+  <label>Discount (₹)</label>
+  <input type="number" id="discount" value="0" oninput="updateTotal()">
+
+  <label>Payment Type</label>
+  <select id="paymentType" onchange="toggleCustomer()" style="width:100%; padding:12px; border-radius:12px;">
+    <option value="cash">Nakad</option>
+    <option value="upi">UPI</option>
+    <option value="udhaar">Udhaar</option>
+  </select>
+
+  <div id="customerBox" style="display:none;">
+    <label>Grahak Chuno</label>
+    <select id="customerSelect" style="width:100%; padding:12px; border-radius:12px;">
+      <option value="">-- Grahak Chuno --</option>
+      {% for c in customers %}
+      <option value="{{ c.id }}">{{ c.name }} - {{ c.phone }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <h3 style="text-align:center; margin-top:20px;">Total: ₹<span id="totalAmt">0</span> | Final: ₹<span id="finalAmt">0</span></h3>
+  <button onclick="saveBill()" style="background:#22C55E;">✅ Bill Save Karo</button>
+  <div class="link"><a href="{% url 'sale_list' %}">Purane Bill Dekho</a></div>
+</div>
+
+<script>
+let cart = [];
+function addToCart(){
+  let sel = document.getElementById('productSelect');
+  if(!sel.value) return alert('Pehle samaan chuno');
+  let opt = sel.options[sel.selectedIndex];
+  let id = sel.value;
+  let existing = cart.find(x=>x.id==id);
+  if(existing){ existing.qty += 1; }
+  else{ cart.push({id:id, name:opt.dataset.name, price:parseFloat(opt.dataset.price), qty:1}); }
+  renderCart();
+}
+function renderCart(){
+  let box = document.getElementById('cartList');
+  box.innerHTML = '';
+  cart.forEach((item, idx)=>{
+    box.innerHTML += `<div style="display:flex; justify-content:space-between; align-items:center; background:#F9FAFB; padding:10px; border-radius:10px; margin-bottom:8px;">
+      <b>${item.name} - ₹${item.price}</b>
+      <div><button onclick="changeQty(${idx},-1)" style="width:32px; margin:0; padding:5px; background:#6B7280;">-</button> ${item.qty} <button onclick="changeQty(${idx},1)" style="width:32px; margin:0; padding:5px;">+</button> <button onclick="removeItem(${idx})" style="width:40px; margin:0; padding:5px; background:#DC2626;">X</button></div>
+    </div>`;
+  });
+  updateTotal();
+}
+function changeQty(i, d){ cart[i].qty += d; if(cart[i].qty<=0) cart.splice(i,1); renderCart(); }
+function removeItem(i){ cart.splice(i,1); renderCart(); }
+function updateTotal(){
+  let total = cart.reduce((s,x)=>s + x.price*x.qty, 0);
+  let disc = parseFloat(document.getElementById('discount').value||0);
+  document.getElementById('totalAmt').innerText = total;
+  document.getElementById('finalAmt').innerText = total - disc;
+}
+function toggleCustomer(){
+  let v = document.getElementById('paymentType').value;
+  document.getElementById('customerBox').style.display = v=='udhaar' ? 'block':'none';
+}
+async function saveBill(){
+  if(cart.length==0) return alert('Cart khaali hai!');
+  let payment = document.getElementById('paymentType').value;
+  let cust = document.getElementById('customerSelect').value;
+  if(payment=='udhaar' && !cust) return alert('Udhaar ke liye grahak chuno!');
+  let res = await fetch('/sale/create/', {
+    method:'POST',
+    headers:{'Content-Type':'application/json', 'X-CSRFToken':'{{ csrf_token }}'},
+    body: JSON.stringify({items:cart, discount:document.getElementById('discount').value, payment_type:payment, customer_id:cust})
+  });
+  let data = await res.json();
+  if(data.success){ window.location.href = '/sale/bill/'+data.sale_id+'/'; }
+  else{ alert('Error aaya!'); }
+}
+</script>
+{% endblock %}

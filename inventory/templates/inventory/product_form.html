@@ -1,0 +1,15 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div class="auth-bg">
+  <div class="card">
+    <h2>{{ title }}</h2>
+    <p class="sub">Enter correct price and stock</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save</button>
+    </form>
+    <div class="link"><a href="{% url 'product_list' %}">Back to Stock List</a></div>
+  </div>
+</div>
+{% endblock %}

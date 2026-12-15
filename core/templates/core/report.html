@@ -1,0 +1,71 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<style>
+  body { background: #000 !important; }
+  .report-box { background: #111; color: #fff; max-width: 750px; width: 100%; padding: 28px; border-radius: 20px; border: 1px solid #222; }
+  .report-box h2 { color: #FFD400; text-align: center; font-size: 28px; }
+  .report-box p.sub { text-align: center; color: #aaa; margin-bottom: 20px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mini-card { background: #1A1A1A; padding: 18px; border-radius: 14px; text-align: center; }
+  .mini-card b { font-size: 22px; display: block; }
+  .mini-card span { color: #bbb; font-size: 14px; }
+  .yellow-btn { width: 100%; margin-top: 20px; background: #FFD400; color: #000; font-weight: 800; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-size: 16px; }
+  .section-title { color: #FFD400; margin: 22px 0 10px; font-size: 18px; }
+  .row-item { display: flex; justify-content: space-between; background: #1A1A1A; padding: 12px; border-radius: 10px; margin-bottom: 8px; }
+</style>
+
+<div class="report-box">
+  <h2>📊 Reports</h2>
+  <p class="sub">Teri dukaan ka poora hisab</p>
+
+  <!-- Tumhara purana wala hisaab - ab sahi format me -->
+  <div class="grid2">
+    <div class="mini-card"><b>{{ total_products }}</b><span>Total Products</span></div>
+    <div class="mini-card"><b>{{ total_grahak }}</b><span>Total Grahak</span></div>
+    <div class="mini-card"><b>{{ total_stock|floatformat:2 }}</b><span>Total Stock</span></div>
+    <div class="mini-card"><b>₹ {{ stock_value|floatformat:2 }}</b><span>Stock Value</span></div>
+  </div>
+
+  <!-- Naya wala hisaab - Bikri + Munafa -->
+  <div class="section-title">📅 Aaj Ki Bikri</div>
+  <div class="grid2">
+    <div class="mini-card"><b>₹ {{ today_sales|floatformat:2 }}</b><span>Aaj Ki Bikri</span></div>
+    <div class="mini-card"><b>₹ {{ month_sales|floatformat:2 }}</b><span>Is Mahine Ki Bikri</span></div>
+  </div>
+
+  <div class="section-title">💰 Is Mahine Ka Munafa</div>
+  <div class="grid2">
+    <div class="mini-card"><b>₹ {{ month_purchases|floatformat:2 }}</b><span>Kharid</span></div>
+    <div class="mini-card"><b>₹ {{ month_expenses|floatformat:2 }}</b><span>Kharcha</span></div>
+    <div class="mini-card" style="grid-column: span 2; border: 1px solid #FFD400;"><b style="color:#FFD400;">₹ {{ month_profit|floatformat:2 }}</b><span>Profit / Loss = Bikri - Kharid - Kharcha</span></div>
+  </div>
+
+  <div class="section-title">📈 Pichhle 7 Din Ki Bikri</div>
+  <canvas id="salesChart" height="120"></canvas>
+
+  <div class="section-title">🏆 Top 5 Bikne Wala Samaan</div>
+  {% for t in top_products %}
+  <div class="row-item"><span>{{ t.product__name }}</span><b>{{ t.total_qty|floatformat:0 }} pcs - ₹{{ t.total_amt|floatformat:2 }}</b></div>
+  {% empty %}<p style="text-align:center; color:#aaa;">Abhi koi bikri nahi hui.</p>{% endfor %}
+
+  <div class="grid2" style="margin-top:18px;">
+    <div class="mini-card"><b>⚠️ {{ low_stock }}</b><span>Low Stock Items</span></div>
+    <div class="mini-card"><b>₹ {{ total_udhaar|floatformat:2 }}</b><span>Total Udhaar</span></div>
+  </div>
+
+  <a href="{% url 'dashboard' %}"><button class="yellow-btn">← Dashboard pe wapas</button></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('salesChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: [{% for d in last_7_days %}'{{ d.date }}',{% endfor %}],
+    datasets: [{ label: 'Bikri ₹', data: [{% for d in last_7_days %}{{ d.amount }},{% endfor %}], backgroundColor: '#FFD400' }]
+  },
+  options: { plugins: { legend: { labels: { color: '#fff' } } }, scales: { x: { ticks: { color: '#fff' } }, y: { ticks: { color: '#fff' } } } }
+});
+</script>
+{% endblock %}

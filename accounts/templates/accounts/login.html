@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Smart Dukaan</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .home-bg {
+            min-height: 100vh;
+            background: url("{% static 'images/dukaan.jpg' %}") no-repeat center center;
+            background-size: cover;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .home-bg::before {
+            content: ""; position: absolute; inset: 0;
+            background: rgba(0,0,0,0.72);
+        }
+        .login-card {
+            position: relative; z-index: 1;
+            background: rgba(17,17,17,0.92);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%; max-width: 420px;
+        }
+        .login-card h2 { text-align:center; color:#FFD700; }
+        .login-card p { text-align:center; color:#ccc; }
+        .login-card label { color:#FFD700; }
+        .login-card input {
+            width:100%; padding:11px; margin-bottom:14px;
+            background:#1e1e1e; color:white;
+            border:1px solid #333; border-radius:8px;
+        }
+        .login-card button {
+            width:100%; padding:12px; background:#FFD700;
+            color:black; border:none; border-radius:8px;
+            font-weight:bold; font-size:16px; cursor:pointer;
+        }
+    </style>
+</head>
+<body style="padding:0;">
+    <div class="home-bg">
+        <div class="login-card">
+            <h2>Welcome Back 👋</h2>
+            <p>Login to view your shop accounts</p>
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Login →</button>
+            </form>
+            <p style="margin-top:15px;">Don't have an account? <a href="/signup/">Sign Up</a></p>
+        </div>
+    </div>
+</body>
+</html>

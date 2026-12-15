@@ -1,0 +1,14 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div class="auth-bg">
+  <div class="card">
+    <h2>🚚 Suppliers</h2>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Add Supplier</button></form>
+    <hr style="margin:16px 0; border-color:#333;">
+    {% for s in suppliers %}
+    <p style="color:#fff;"><b>{{ s.name }}</b> - {{ s.phone }} | Balance to Pay: ₹{{ s.opening_balance }}</p>
+    {% empty %}<p style="color:#ccc;">No suppliers yet.</p>{% endfor %}
+    <div class="link"><a href="{% url 'purchase_new' %}">Make New Purchase</a></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div class="auth-bg">
+  <div class="card">
+    <h2>{{ title }}</h2>
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Save</button></form>
+    <div class="link"><a href="{% url 'expense_list' %}">Back to Expense List</a></div>
+  </div>
+</div>
+{% endblock %}

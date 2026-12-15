@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Dukaan - Welcome</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        .home-bg {
+            min-height: 100vh;
+            background: url("{% static 'images/dukaan.jpg' %}") no-repeat center center;
+            background-size: cover;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        /* Dark overlay so text is clear */
+        .home-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.72);
+        }
+        .home-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+        .home-content h1 {
+            font-size: 48px;
+            line-height: 1.1;
+            color: #FFD700;
+        }
+        .home-content p {
+            color: #eee;
+            font-size: 18px;
+            margin: 15px 0 30px 0;
+        }
+        .login-card {
+            background: rgba(17,17,17,0.92);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.6);
+        }
+        .login-card h2 { color: #FFD700; }
+        .login-card p { color: #ccc; font-size: 15px; }
+        .btn-main {
+            display: block;
+            background: #FFD700;
+            color: black;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+        .btn-outline {
+            display: block;
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body style="padding:0;">
+    <div class="home-bg">
+        <div class="home-content">
+            <h1>Smart Dukaan</h1>
+            <p>For Every Shop — Stock, Credit & Accounts, All in One Place.</p>
+
+            <div class="login-card">
+                <h2>Welcome Back 👋</h2>
+                <p>Login to view your shop accounts</p>
+
+                <a href="/login/" class="btn-main">Login →</a>
+                <a href="/signup/" class="btn-outline">Create New Account</a>
+            </div>
+
+            <p style="font-size:13px; margin-top:15px; color:#aaa;">Grocery • Stationery • Clothing • General Store • Any Shop</p>
+        </div>
+    </div>
+</body>
+</html>

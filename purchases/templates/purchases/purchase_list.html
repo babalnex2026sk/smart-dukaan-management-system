@@ -1,0 +1,13 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<div style="min-height:100vh; display:flex; justify-content:center; padding:20px;">
+<div class="card" style="max-width:700px; width:100%; background: rgba(17,17,17,0.92); border:1px solid #333; border-radius:16px; padding:30px;">
+  <h2 style="text-align:center; color:#FFD700;">🚚 Purchase History</h2>
+  <a href="{% url 'purchase_new' %}"><button style="width:100%; padding:12px; background:#FFD700; color:#000; border:none; border-radius:8px; font-weight:bold; cursor:pointer; margin-top:10px;">New Purchase</button></a>
+  <hr style="margin:16px 0; border-color:#333;">
+  {% for p in purchases %}
+  <div style="padding:12px; background:#1A1A1A; border-radius:12px; margin-bottom:10px; color:#fff;"><b>Purchase #{{ p.id }}</b> - {{ p.supplier.name|default:'No Supplier' }}<br><small style="color:#ccc;">{{ p.created_at }} | Total: ₹{{ p.total_amount }} | Paid: ₹{{ p.paid_amount }} | Remaining: ₹{{ p.remaining }}</small></div>
+  {% empty %}<p style="text-align:center; color:#ccc;">No purchases yet.</p>{% endfor %}
+</div>
+</div>
+{% endblock %}

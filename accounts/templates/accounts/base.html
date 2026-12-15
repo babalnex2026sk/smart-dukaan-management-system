@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Dukaan</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { padding: 0; background: #000; min-height: 100vh; position: relative; }
+
+        /* GLOBAL BACKGROUND IMAGE - har page pe */
+        body::before {
+            content: ""; position: fixed; inset: 0;
+            background: url("{% static 'images/dukaan.jpg' %}") no-repeat center center;
+            background-size: cover;
+            opacity: 0.25;
+            z-index: -2;
+        }
+        body::after {
+            content: ""; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: -1;
+        }
+
+        .auth-bg {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* yahan se apni alag image hata di, ab global wali hi chalegi */
+            background: transparent;
+        }
+        .auth-bg .card {
+            position: relative; z-index: 1;
+            background: rgba(17,17,17,0.92);
+            border: 1px solid #333;
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%; max-width: 420px;
+        }
+        .auth-bg .card h2 { text-align: center; color: #FFD700; }
+        .auth-bg .card .sub { text-align: center; color: #ccc; margin-bottom: 18px; }
+        .auth-bg .card label { color: #FFD700; display:block; margin-bottom:5px; }
+        .auth-bg .card input {
+            width: 100%; padding: 11px; margin-bottom: 14px;
+            background: #1e1e1e; color: white;
+            border: 1px solid #333; border-radius: 8px;
+        }
+        .auth-bg .card button {
+            width: 100%; padding: 12px; background: #FFD700;
+            color: black; border: none; border-radius: 8px;
+            font-weight: bold; font-size: 16px; cursor: pointer;
+        }
+        .auth-bg .card .link { text-align: center; margin-top: 15px; color: #ccc; }
+        .auth-bg .card .link a { color: #FFD700; }
+        .auth-bg .card ul { color: #aaa; font-size: 13px; }
+    </style>
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>
